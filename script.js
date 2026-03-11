@@ -6,24 +6,22 @@ let score = {
   T: 0, F: 0, J: 0, P: 0
 };
 
-// 질문 데이터는 그대로 유지 (중략 - 기존 질문 데이터 사용)
+// 12문항, 문항당 2개 답변으로 최적화된 데이터
 const questions = [
-  /* 질문 데이터들... */
-  { q: "공룡이 된 당신!\n새로운 영역에 처음 도착했을 때 행동은?", answers: [{ text: "주변 공룡들에게 먼저 인사한다", value: "E", weight: 3 }, { text: "관찰하며 분위기 파악한다", value: "E", weight: 1 }, { text: "조용히 주변 지형을 탐색한다", value: "I", weight: 1 }, { text: "다른 공룡과 거리를 둔다", value: "I", weight: 3 }], type: "EI", icon: "🗺️" },
-  { q: "하루 일과가 끝난 저녁, 당신의 모습은?", answers: [{ text: "동료들과 어울린다", value: "E", weight: 3 }, { text: "친한 1-2명과 어울린다", value: "E", weight: 1 }, { text: "조용히 혼자서 하루를 되돌아본다", value: "I", weight: 1 }, { text: "홀로 즐기는 저녁시간", value: "I", weight: 3 }], type: "EI", icon: "🌙" },
-  { q: "여행을 마치고 집에 왔을 때, 당신은?", answers: [{ text: "친구들에게 바로 여행담 공유", value: "E", weight: 3 }, { text: "먼저 쉬고 나중에 여행담을 말한다", value: "E", weight: 1 }, { text: "조용히 짐 정리하며 쉰다", value: "I", weight: 1 }, { text: "당분간 아무데도 안간다", value: "I", weight: 3 }], type: "EI", icon: "🏠" },
-  { q: "집을 지을 때 중요한 것은?", answers: [{ text: "전문가가 만든 튼튼하고 실용적인 구조", value: "S", weight: 3 }, { text: "현재 나에게 필요한 구조", value: "S", weight: 1 }, { text: "리모델링할 것도 생각한다", value: "N", weight: 1 }, { text: "내 머릿속 디자인으로 만든다", value: "N", weight: 3 }], type: "SN", icon: "🪹" },
-  { q: "직장동료가 새 아이디어를 냈을 때?", answers: [{ text: "구체적 방법을 묻는다", value: "S", weight: 3 }, { text: "현실성이 있는지 검토한다", value: "S", weight: 1 }, { text: "재미있겠다고 반응한다", value: "N", weight: 1 }, { text: "추가로 아이디어 더 낸다", value: "N", weight: 3 }], type: "SN", icon: "💡" },
-  { q: "공룡이 되어 무리와 사냥을 했는데 실패했을 때?", answers: [{ text: "무엇이 잘못됐는지 따져본다", value: "S", weight: 3 }, { text: " 현재 우리의 전력을 다시 파악한다", value: "S", weight: 1 }, { text: "다음 사냥전략을 세운다", value: "N", weight: 1 }, { text: "새로운 사냥법을 알아본다", value: "N", weight: 3 }], type: "SN", icon: "🎯" },
-  { q: "무리에 갈등이 생겼을 때 당신은?", answers: [{ text: "갈등의 원인을 찾는다", value: "T", weight: 3 }, { text: "문제 해결법을 생각한다", value: "T", weight: 1 }, { text: "동료들의 기분을 먼저 살핀다", value: "F", weight: 1 }, { text: "양쪽 모두 위로하고 공감한다", value: "F", weight: 3 }], type: "TF", icon: "⚠️" },
-  { q: "직장동료가 실수했을 때 당신은?", answers: [{ text: "왜 그랬는지 분석한다", value: "T", weight: 3 }, { text: "재발 방지를 위해 논의한다", value: "T", weight: 1 }, { text: "괜찮다며 격려부터한다", value: "F", weight: 1 }, { text: "자기도 그런적 있다며 감싸준다", value: "F", weight: 3 }], type: "TF", icon: "💭" },
-  { q: "친구와 의견 안맞을때 당신은?", answers: [{ text: "논리적으로 설득한다", value: "T", weight: 3 }, { text: "합리적인 방법을 이야기한다", value: "T", weight: 1 }, { text: "상대방의 입장을 생각해본다", value: "F", weight: 1 }, { text: "상대의 기분이 상하지 않게 조심히 말한다", value: "F", weight: 3 }], type: "TF", icon: "💬" },
-  { q: "내일 친구들과 놀러간다면?", answers: [{ text: "이동 경로와 방문할 곳을 완벽하게 짠다", value: "J", weight: 3 }, { text: "챙겨야 할 필수 소지품을 미리 준비한다", value: "J", weight: 1 }, { text: "상황에 맞춰 유동적으로 움직이기로 한다", value: "P", weight: 1 }, { text: "즐길 생각에 설렌다", value: "P", weight: 3 }], type: "JP", icon: "📋" },
-  { q: "집안 정리 스타일은?", answers: [{ text: "정해진 구역과 시간에 맞춰 규칙적으로 치운다", value: "J", weight: 3 }, { text: "물건들이 제자리에 있는지 수시로 확인한다", value: "J", weight: 1 }, { text: "몰아서 한꺼번에 정리하는 편이다", value: "P", weight: 1 }, { text: "불편해지면 정리한다", value: "P", weight: 3 }], type: "JP", icon: "🧹" },
-  { q: "하루를 마무리할 때 당신은?", answers: [{ text: "내일 할 일을 미리 써놓는다", value: "J", weight: 3 }, { text: "계획을 머리속에 정리하고 잔다", value: "J", weight: 1 }, { text: "오늘 재밌던 일을 생각한다", value: "P", weight: 1 }, { text: "내일은 내일의 해가 뜰 거라 생각하며 푹 잔다", value: "P", weight: 3 }], type: "JP", icon: "⭐" }
+  { q: "공룡이 된 당신!\n새로운 영역에 처음 도착했을 때 행동은?", answers: [{ text: "주변 공룡들을 찾아가 인사한다", value: "E", weight: 1 }, { text: "조용히 주변부터 탐색한다", value: "I", weight: 1 }], type: "EI", icon: "🗺️" },
+  { q: "하루 일과가 끝난 저녁, 당신의 모습은?", answers: [{ text: "동료들과 시끌벅적하게 보내기", value: "E", weight: 1 }, { text: "집에서 혼자 조용히 쉬기", value: "I", weight: 1 }], type: "EI", icon: "🌙" },
+  { q: "여행을 마치고 보금자리에 왔을 때 당신은?", answers: [{ text: "친구들에게 여행이야기를 빨리 들려주고 싶다", value: "E", weight: 1 }, { text: "당분간 어디도 안가야지", value: "I", weight: 1 }], type: "EI", icon: "🏠" },
+  { q: "집을 지을 때 가장 중요한 것은?", answers: [{ text: "튼튼하고 실용적인 구조", value: "S", weight: 1 }, { text: "나의 개성이 담긴 구조와 디자인", value: "N", weight: 1 }], type: "SN", icon: "🪹" },
+  { q: "직장동료가 새 아이디어를 냈을 때?", answers: [{ text: "현실적으로 가능한지부터 따져본다", value: "S", weight: 1 }, { text: "재밌겠다며 상상을 더한다", value: "N", weight: 1 }], type: "SN", icon: "💡" },
+  { q: "한 번도 본 적 없는 낯선 사냥감을 발견했다면?", answers: [{ text: "저 사냥감의 크기와 속도, 주변 지형부터 살핀다", value: "S", weight: 1 }, { text: "왠지 저 녀석은 이렇게 움직일 것 같다는 감이 온다", value: "N", weight: 1 }], type: "SN", icon: "🎯" },
+  { q: "무리에 갈등이 생겼을 때 당신은?", answers: [{ text: "잘잘못을 명확히 가려 해결책을 찾는다", value: "T", weight: 1 }, { text: "동료의 기분을 살피며 마음을 다독인다", value: "F", weight: 1 }], type: "TF", icon: "⚠️" },
+  { q: "직장동료가 실수했을 때 당신의 반응은?", answers: [{ text: "실수를 반복하지 않을 방법을 조언해준다", value: "T", weight: 1 }, { text: "힘들었겠다며 따뜻하게 격려해준다", value: "F", weight: 1 }], type: "TF", icon: "💭" },
+  { q: "친구와 의견이 안 맞을 때 당신은?", answers: [{ text: "논리적인 근거를 들어 설득한다", value: "T", weight: 1 }, { text: "상대의 입장을 먼저 이해하려 노력한다", value: "F", weight: 1 }], type: "TF", icon: "💬" },
+  { q: "내일 친구들과 놀러 가기로 했다면 당신은?", answers: [{ text: "이동 경로와 방문할 곳을 미리 완벽히 짠다", value: "J", weight: 1 }, { text: "그날 상황에 맞춰 유동적으로 움직인다", value: "P", weight: 1 }], type: "JP", icon: "📋" },
+  { q: "집안 정리 스타일은?", answers: [{ text: "바로바로 정리정돈", value: "J", weight: 1 }, { text: "몰아서 한꺼번에 정리하거나 나중에 치운다", value: "P", weight: 1 }], type: "JP", icon: "🧹" },
+  { q: "하루를 마무리하며 잠들기 전 당신은?", answers: [{ text: "내일 할 일을 미리 머릿속에 정리한다", value: "J", weight: 1 }, { text: "오늘 재밌었던 일들을 떠올리며 잠든다", value: "P", weight: 1 }], type: "JP", icon: "⭐" }
 ];
 
-// 결과 데이터도 그대로 유지 (중략)
 const results = {
   ENFP: ["파라사우롤로푸스", "인싸 평화주의자", "📣 특징: 볏으로 하루 종일 수다 가능\n✨ 강점: 무리의 분위기 메이커\n⚠️ 주의: 궁금한 게 많아 딴길로 셈"],
   INTJ: ["벨로키랍토르", "치밀한 계획파 사냥꾼", "🧠 특징: 혼자만의 시간이 소중함\n✨ 강점: 감정에 휘둘리지 않는 전략가\n⚠️ 주의: 멍 때리는 동료 보면 답답해함"],
@@ -44,8 +42,8 @@ const results = {
 };
 
 function startQuiz() {
-  index = 0; // 초기화
-  score = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 }; // 스코어 초기화
+  index = 0;
+  score = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
   shuffledQuestions = shuffleArray(questions);
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
@@ -74,6 +72,7 @@ function showQuestion() {
   
   document.getElementById("question").innerText = q.q;
 
+  // 답변도 매번 랜덤하게 섞어 배치
   const shuffledAnswers = shuffleArray(q.answers);
   const answerButtons = document.getElementById("answerButtons");
   answerButtons.innerHTML = "";
@@ -101,13 +100,14 @@ function showResult() {
   document.getElementById("quiz").classList.add("hidden");
   document.getElementById("loading").classList.remove("hidden");
 
+  // 결과 산출 로직
   const mbti =
     (score.E >= score.I ? "E" : "I") +
     (score.S >= score.N ? "S" : "N") +
     (score.T >= score.F ? "T" : "F") +
     (score.J >= score.P ? "J" : "P");
 
-  // 이 부분의 숫자를 수정합니다!
+  // 3.5초(3500ms) 후 결과 화면 표시
   setTimeout(() => {
     document.getElementById("loading").classList.add("hidden");
     
@@ -127,5 +127,5 @@ function showResult() {
     const resImg = document.getElementById("resultImage");
     resImg.src = "images/" + mbti + ".jpg";
     resImg.style.display = "inline-block";
-  }, 3500); // 1500에서 3500(3.5초)으로 변경! 여기가 로딩 시간입니다.
+  }, 3500); 
 }
